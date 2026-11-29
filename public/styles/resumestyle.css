@@ -112,6 +112,18 @@ h3 {
     width:100%;
 }
 
+.project nav {
+    margin:1rem 0;
+}
+
+.project nav a {
+    width:auto;
+    padding:.6rem 1.25rem;
+    line-height:1.4rem;
+    text-align:center;
+    white-space:nowrap;
+}
+
 @media (max-width:1180px) {
      h3 {
         white-space:wrap;
