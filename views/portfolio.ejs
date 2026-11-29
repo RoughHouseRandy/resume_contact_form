@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles/resumestyle.css">
+    <title>Project Portfolio</title>
+</head>
+<body>
+    <header>
+        <div id="header">
+            <h1>Russell Fisher's portfolio</h1>
+            <%- include ('partials/navigation') %>
+        </div>
+    </header>
+    <main>
+        <div id="main">
+            <div class="project">
+                <h2>GRC Trades Job Board</h2>
+                <p>Built a website for a client that takes form submission to create a jobs board for the trades department at Green River College</p>
+                <p>Technologies used: Node.js, Express, MySql, EJS, CSS, and JavaScript.</p>
+                <ul>
+                    <li>Created form that allows an admin user to create a job posting.</li>
+                    <li>Created MySql database and table that saves form submissions.</li>
+                    <li>Created table to display job entries from parameterized queries to the database.</li>
+                </ul>
+                <a href="https://github.com/rrmez2005-pixel/Sprints">GRC Trades Repo</a>
+                <img src="/images/trades.png" alt="image of the trades webpage" id="trades-site">
+            </div>
+            <div class="project">
+                <h2>MicroJam C24</h2>
+                <p>Built a GameBoy Advanced game using C++(Butano).</p>
+                <p>Technologies used: VS Code, C++, Butano(A C++ engine)</p>
+                <ul>
+                    <li>Designed a minigame for Cohort 24's MicroJam, a game consisting of 12 minigames. </li>
+                    <li>Created menu graphic assets with animations, background asset for the "Get Home" minigame.</li>
+                    <li>Collaborated and created game logic, objects, win and lose conditions, and difficulty modifiers.</li>
+                </ul>
+                <a href="https://github.com/RoughHouseRandy/microjamC24">MicroJamC24 repo</a>
+                <img src="/images/gethome.gif" alt="gameplay recording of a goldfish reaching their sea anemone home.">
+            </div>
+            <div class="project">
+                <h2>Photography portfolio</h2>
+                <p>Built a static site to display my photography</p>
+                <p>Technologies used: HTML, CSS, and Photshop</p>
+                <ul>
+                    <li>Created webpage with HTML</li>
+                    <li>Designed layout using grid and flexbox in CSS</li>
+                    <li>Used Photoshop to compress images</li>
+                </ul>
+                <a href="https://github.com/RoughHouseRandy/Russell_photography">GitHub Repo</a>
+                <a href ="https://roughhouserandy.github.io/Russell_photography/"><img src="/images/photography.png" alt="A screen shot of my photography website's homepage" id="photography-site"></a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

@@ -82,6 +82,19 @@ a:hover, a:focus {
     justify-content:center;
 }
 
+.project {
+    display:flex;
+    flex-direction:column;
+}
+
+.project a {
+    width:30%;
+}
+
+.project img {
+    display:flex;
+    width:100%;
+}
 
 @media (max-width:1180px) {
      h3 {

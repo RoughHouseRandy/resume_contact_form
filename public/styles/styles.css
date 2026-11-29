@@ -25,6 +25,15 @@ h1 {
     border-radius:2rem;
 }
 
+#login-form, #login-form input{
+    display:flex;
+    flex-direction:column;
+    justify-content:stretch;
+    align-items:space-between;
+}
+
+
+
 .section {
     display:flex;
     justify-content:center;
@@ -36,6 +45,10 @@ h1 {
     display:none;
     color:red;
     white-space:wrap;
+}
+.login-error {
+    color:red;
+    font-weight:bold;
 }
 
 #meet {
@@ -61,7 +74,7 @@ label input {
     display:block;
 }
 
-input[type ="text"], input[type="url"], input[type="email"] {
+input[type ="text"], input[type="url"], input[type="email"], input[type="password"] {
     width:10rem;
 }
 
@@ -134,3 +147,4 @@ nav a:hover {
     margin: 0 auto;
     overflow-wrap:break-word;
 }
+

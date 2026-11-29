@@ -8,6 +8,9 @@ import mysql2 from 'mysql2';
 import dotenv from 'dotenv';
 dotenv.config();
 
+//import express-sessions
+import session from 'express-session';
+
 //create a connection pool
 const pool = mysql2.createPool({
     host: process.env.DB_HOST,
@@ -23,19 +26,31 @@ const app = express();
 //define a port number
 const PORT  = 3002;
 
-const contacts = [];
-
 app.use(express.static('public'));
 
 app.set('view engine', 'ejs');
 
 app.use(express.urlencoded({extended: true}));
 
+app.use(session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {maxAge: 1000 * 60 * 60}
+}));
+
 app.get('/', (req,res) => {
     res.render('home');
 });
+app.get('/portfolio', (req,res) => {
+    res.render('portfolio');
+})
 app.get('/contact', (req,res) => {
     res.render('contact');
+});
+
+app.get('/login', (req,res) => {
+    res.render('login', {error : null});
 });
 
 app.get('/admin', async(req,res) => {
@@ -81,9 +96,6 @@ app.post('/submit-contact', async(req,res) => {
 
         contact.id = result.insertId;
         console.log('A new row was inserted with ID: ' + contact.id);
-
-        contacts.push(contact);
-        console.log(contacts);
 
         res.render('confirm', { contact });
     } catch (err){
