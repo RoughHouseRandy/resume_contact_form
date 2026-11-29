@@ -10,6 +10,8 @@
 
 body {
     background-color:var(--primary-color);
+    margin:0;
+    padding: 0 .75rem 1rem;
 }
 
 h1 {
@@ -18,11 +20,16 @@ h1 {
 #main{
     display:flex;
     justify-content:center;
-    width:fit-content;
+    width:100%;
+    max-width:50rem;
     background-color:var(--secondary-color);
     margin: 0 auto;
     padding:1rem;
     border-radius:2rem;
+}
+
+#contact-form{
+    width:100%;
 }
 
 #login-form form {
@@ -41,11 +48,14 @@ h1 {
 
 .section {
     display:flex;
+    flex-wrap:wrap;
     justify-content:center;
     align-items:flex-end;
     gap:1rem;
     margin:2rem auto;
 }
+
+
 .err{
     display:none;
     color:red;
@@ -68,7 +78,6 @@ h1 {
     display:flex;
     flex-direction:column;
     gap:0.1em;
-    width:10rem;
 }
 
 label {
@@ -79,8 +88,10 @@ label input {
     display:block;
 }
 
-input[type ="text"], input[type="url"], input[type="email"], input[type="password"] {
-    width:10rem;
+input[type ="text"], input[type="url"], input[type="email"], input[type="password"], select {
+    width:100%;
+    padding:.5rem;
+    font-size:1rem;
 }
 
 
