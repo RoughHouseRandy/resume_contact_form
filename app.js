@@ -39,6 +39,14 @@ app.use(session({
     cookie: {maxAge: 1000 * 60 * 60}
 }));
 
+function requireLogin (req, res, next) {
+    if(req.session.loggedIn){
+        next();
+    } else {
+        res.redirect('/login');
+    }
+}
+
 app.get('/', (req,res) => {
     res.render('home');
 });
@@ -46,14 +54,33 @@ app.get('/portfolio', (req,res) => {
     res.render('portfolio');
 })
 app.get('/contact', (req,res) => {
-    res.render('contact');
+    res.render('contact', {errors: null});
 });
 
 app.get('/login', (req,res) => {
     res.render('login', {error : null});
 });
 
-app.get('/admin', async(req,res) => {
+app.post('/login', (req,res) => {
+    const username = req.body.username;
+    const password = req.body.password;
+
+    if(username === process.env.ADMIN_USER &&
+        password === process.env.ADMIN_PASSWORD){
+            req.session.loggedIn = true;
+            res.redirect('/admin');
+        } else {
+            res.render('login', {error: 'Invalid username or password.'});
+        }
+});
+
+app.get('/logout', (req,res) => {
+    req.session.destroy(()=>{
+        res.redirect('/login');
+    });
+});
+
+app.get('/admin', requireLogin, async(req,res) => {
     try {
         const [contacts] = await
         pool.query('SELECT * FROM contacts ORDER BY created_at DESC');
@@ -88,8 +115,8 @@ app.post('/submit-contact', async(req,res) => {
             contact.meeting,
             contact.meeting === 'other' ? (contact.specify || null) : null,
             contact.message || null,
-            mailingList,
-            emailFormat
+            mailingList ? 1 : 0,
+            emailFormat || null
         ];
 
         const [result] = await pool.execute(sql, params);
